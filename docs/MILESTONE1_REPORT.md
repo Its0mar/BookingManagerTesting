@@ -83,5 +83,7 @@ Mocks only test our assumptions about external dependencies rather than real thi
 | 2026-11-28 | ChatGPT | Checked correctness of test and production code | `BookingManagerTest.java`, `BookingManager.java` | Tested | Modified & Accepted |
 | 2026-11-28 | ChatGPT | Assisted in resolving environment configuration and Git remote/repository setup issues | Git configuration, `pom.xml`, build setup | Tested and worked | Accepted |
 
+AI helped us format this document.
+
 ### Student Confirmation
 We confirm that all AI-assisted suggestions were reviewed, independently verified against project requirements, and that our team understands and takes full responsibility for all submitted code, tests, and documentation.
