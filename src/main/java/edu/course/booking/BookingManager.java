@@ -5,17 +5,20 @@ public class BookingManager {
     private final IPaymentGateway paymentGateway;
     private final INotificationService notificationService;
     private final BookingFactory bookingFactory;
+    private final DiscountCalculator discountCalculator;
 
     public BookingManager(IEventRepository eventRepository, IPaymentGateway paymentGateway, INotificationService notificationService) {
         this.eventRepository = eventRepository;
         this.paymentGateway = paymentGateway;
         this.notificationService = notificationService;
         this.bookingFactory = new BookingFactory();
+        this.discountCalculator = new DiscountCalculator();
     }
 
     
 public BookingResult processBooking(BookingRequest request) {
     validateRequest(request);
+    int discountPercentage = discountCalculator.calculateDiscount(request.getCustomerType(),request.getTotalOrdersInLastYear(),request.isSubscribedToNewsletter());
 
     String eventId = request.getEventId();
     String customerId = request.getCustomerId();
@@ -24,8 +27,9 @@ public BookingResult processBooking(BookingRequest request) {
         return BookingResult.soldOut(eventId);
     }
 
-    int totalAmount = request.getTicketQuantity()
-            * request.getPricePerTicketInCents();
+    int subtotal = request.getTicketQuantity()* request.getPricePerTicketInCents();
+    int discountAmount = (subtotal * discountPercentage) / 100;
+    int totalAmount = subtotal - discountAmount;
 
     String transactionId;
 
